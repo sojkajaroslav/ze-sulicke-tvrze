@@ -9,7 +9,7 @@ const header=document.querySelector('.site-header');
 if(header){const onScroll=()=>header.classList.toggle('scrolled',window.scrollY>8);window.addEventListener('scroll',onScroll,{passive:true});onScroll();}
 
 // Jemné zobrazení sekcí při posunu
-const revealEls=document.querySelectorAll('.feature-card,.memorial-card,.facts>div,.judge-panel,.contact-panel,.story,.about .lead');
+const revealEls=document.querySelectorAll('.info-card,.dog-card,.memorial-card,.news-card,.contact-panel,.judge-grid,.timeline,.section-head');
 if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   revealEls.forEach(el=>el.classList.add('reveal'));
   const io=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}})},{threshold:.12});
@@ -17,7 +17,7 @@ if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-moti
 }
 
 // Prohlížeč fotografií
-const galleryImgs=[...document.querySelectorAll('.gallery-photo,.masonry img,.memorial-card img,.judge-gallery img')];
+const galleryImgs=[...document.querySelectorAll('.gallery-photo,.memorial-card img')];
 if(galleryImgs.length){
   const lb=document.createElement('div');lb.className='lightbox';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Prohlížeč fotografií');
   lb.innerHTML='<button class="lightbox-close" aria-label="Zavřít">×</button><button class="lightbox-prev" aria-label="Předchozí fotografie">‹</button><img alt=""><button class="lightbox-next" aria-label="Další fotografie">›</button><span class="lightbox-counter"></span>';
