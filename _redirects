@@ -1,0 +1,6 @@
+# Staré WordPress adresy bez odpovídající stránky (ověřeno 21. 12. 2026 z wp-sitemap)
+/ahoj-vsichni/ /novinky/ 301
+/ahoj-vsichni /novinky/ 301
+/category/nezarazene/ / 301
+/category/* / 301
+/wp-admin/* / 301
