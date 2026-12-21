@@ -1,6 +1,13 @@
 # Staré WordPress adresy bez odpovídající stránky (ověřeno 21. 12. 2026 z wp-sitemap)
-/ahoj-vsichni/ /novinky/ 301
-/ahoj-vsichni /novinky/ 301
+/ahoj-vsichni/ /#novinky 301
+/ahoj-vsichni /#novinky 301
 /category/nezarazene/ / 301
 /category/* / 301
 /wp-admin/* / 301
+# Jednostránkový web: podstránky přesměrovány na sekce úvodní stránky
+/novinky/ /#novinky 301!
+/nasi-psi/ /#nasi-psi 301!
+/stenata/ /#stenata 301!
+/odchovy/ /#odchovy 301!
+/rozhodci-exterieru/ /#rozhodci 301!
+/kontakt/ /#kontakt 301!

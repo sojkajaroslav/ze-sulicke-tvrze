@@ -34,3 +34,18 @@ if(galleryImgs.length){
   lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
   document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1);});
 }
+
+// Aktivní položka menu podle viditelné sekce (jednostránkový web)
+const navLinks=[...document.querySelectorAll('.desktop-nav a, .mobile-menu a')];
+const sections=[...document.querySelectorAll('main section[id]')];
+if(sections.length && 'IntersectionObserver' in window){
+  const spy=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+en.target.id || a.getAttribute('href')==='/#'+en.target.id));
+      }
+    });
+  },{rootMargin:'-40% 0px -55% 0px'});
+  sections.forEach(sec=>spy.observe(sec));
+}
+navLinks.forEach(a=>a.addEventListener('click',()=>{ if(menu.classList.contains('open')) setMenu(false); }));
